@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Moreira's Monochromatic Sum-Product Theorem (Ann. of Math. 2017) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of Joel Moreira's theorem
+    (Ann. of Math. 2017) for Ben Green's Open Problem 22: for every finite coloring of N,
+    there exist infinitely many positive integer pairs (x, y) such that x, x + y, and x * y
+    have the same color. This matches Green22.green_22.variants.moreira_infinite from
+    google-deepmind/formal-conjectures verbatim in namespace and type. The 143-line proof
+    follows Moreira's elementary piecewise-syndetic argument: partition regularity of
+    piecewise syndetic sets, a van der Waerden theorem for piecewise syndetic sets deduced
+    from Mathlib's Hales-Jewett theorem, and strong induction on the set of unused colors.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B75"]
+
+sources:
+  - title: "Monochromatic sums and products in N"
+    authors:
+      - "Joel Moreira"
+    id: "doi:10.4007/annals.2017.185.3.10"
+    type: "paper"
+    location: "https://doi.org/10.4007/annals.2017.185.3.10"
+    relationship: "formalizes"
+    note: >-
+      Ann. of Math. (2) 185 (2017), no. 3, 1069-1090 (arXiv:1605.01469). Proves that every
+      finite coloring of N contains infinitely many monochromatic triples {x, x + y, x * y}
+      (Theorem 1.4 / Corollary 1.5). This formalization follows Moreira's elementary
+      piecewise-syndetic induction, obtaining van der Waerden's theorem from Mathlib's
+      Hales-Jewett theorem.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "100 Open Problems"
+    authors:
+      - "Ben Green"
+    id: "Green-Open-Problem-22"
+    type: "website"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.22"
+    relationship: "background"
+    note: >-
+      Ben Green's Open Problem 22 on quantitative bounds for monochromatic {x + y, xy},
+      where Moreira's theorem guarantees finiteness of the threshold N_0(r).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/GreensOpenProblems/22.lean"
+    relationship: "builds-on"
+    note: >-
+      The theorem declaration Green22.green_22.variants.moreira_infinite matches
+      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+
+status:
+  scope: >-
+    Proves Green22.green_22.variants.moreira_infinite in full without sorry, native_decide, or
+    custom axioms: for every r : Nat and coloring : Nat -> Fin r, the set of pairs (x, y) with
+    0 < x, 0 < y, coloring x = coloring (x * y), and coloring x = coloring (x + y) is infinite.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2", "gemini-4-neon"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction:
+        Claude Fable 5.2 formalized the complete 143-line proof from scratch in Lean 4 / Mathlib
+        using piecewise syndetic sets, van der Waerden's theorem via Mathlib's Hales-Jewett
+        theorem, and strong induction on unused colors;
+        coordination, originality audit, upstream statement verification, Lean 4.35.0-rc2
+        packaging, and independent verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer supplied the upstream Formal Conjectures statement and Moreira's
+        elementary color-induction architecture, enforced strict originality, zero-sorry, and
+        standard-axiom constraints, audited exact statement correspondence with
+        google-deepmind/formal-conjectures, and ran independent kernel and comparator checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The theorem declaration Green22.green_22.variants.moreira_infinite matches
+    google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
+    verbatim in both namespace and type. No hypotheses were added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "Green22"
+  statements:
+    - source: "Moreira (2017) / FormalConjectures GreensOpenProblems/22.lean"
+      lean: "Green22.green_22.variants.moreira_infinite"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Green22.green_22.variants.moreira_infinite
+        from FormalConjectures/GreensOpenProblems/22.lean at commit
+        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
